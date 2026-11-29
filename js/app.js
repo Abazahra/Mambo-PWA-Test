@@ -21,6 +21,7 @@ async function ensureTestDemoUsers(){
  const cashier=(await all('users')).find(x=>x.id==='test-kasir-nizar');
  if(owner)await put('users',{...owner,username:'owner'});
  if(cashier)await put('users',{...cashier,username:'Kasir_nizar'});
+ const localShifts=await all('shifts');if(!localShifts.some(x=>x.userId==='test-kasir-nizar'&&x.status==='open'))await put('shifts',{id:'test-local-shift-kasir',userId:'test-kasir-nizar',userName:'Kasir Nizar',deviceId:null,deviceLabel:'Demo lokal',openingCash:100000,cashSales:0,sales:0,cashIn:0,cashOut:0,refund:0,status:'open',openedAt:new Date().toLocaleString('id-ID',{timeZone:'Asia/Jakarta'})});
  if(!(await all('categories')).length){const cats=['Minuman','Makanan'].map(name=>({id:uid(),name}));await bulkPut('categories',cats);}
  if(!(await all('customers')).length)await bulkPut('customers',[{id:uid(),name:'Pelanggan Umum',phone:'-'},{id:uid(),name:'Bu Siti',phone:'081234567890'}]);
  if(!(await all('products')).length){const cat=(await all('categories')).find(x=>x.name==='Minuman');await bulkPut('products',[{id:'test-product-es-mambo',sku:'TEST-001',barcode:'8990000000011',name:'Es Mambo Coklat (Demo)',categoryId:cat?.id||'',stock:24,minStock:5,cost:500,price:1000,baseUnit:'Pcs',units:[{name:'Pcs',factor:1,price:1000}],wholesale:[],bundle:[],photoUrl:'./assets/products/esm-coklat.svg',hiddenFromPOS:false}]);}
