@@ -1,0 +1,21 @@
+{
+  "name": "MAMBO KASIR UJI",
+  "short_name": "MAMBO KASIR UJI",
+  "description": "Lingkungan pengujian MAMBO KASIR, terpisah dari produksi",
+  "id": "./",
+  "start_url": "./?source=mambo-pwa-test",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f3f5f9",
+  "theme_color": "#4b16c8",
+  "prefer_related_applications": false,
+  "icons": [
+    {
+      "src": "./assets/mambo-app-icon.svg?v=pwa-install-3",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
