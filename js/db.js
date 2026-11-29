@@ -210,3 +210,20 @@ export async function discardVerifiedDemoRecords(expected){
   tx.onabort=()=>reject(failure||tx.error||new Error('Pembersihan dibatalkan.'));
  });
 }
+
+
+// Impor snapshot katalog antarperangkat khusus pengujian lokal.
+// Hanya products/categories yang diganti; transaksi, shift, pengguna, dan antrean sync tetap utuh.
+export async function replaceLocalCatalogSnapshot(products,categories){
+ const database=await openDB();
+ return new Promise((resolve,reject)=>{
+  const tx=database.transaction(['products','categories'],'readwrite');
+  const p=tx.objectStore('products'),c=tx.objectStore('categories');
+  p.clear();c.clear();
+  for(const row of products||[])p.put(row);
+  for(const row of categories||[])c.put(row);
+  tx.oncomplete=()=>resolve({products:(products||[]).length,categories:(categories||[]).length});
+  tx.onerror=()=>reject(tx.error);
+  tx.onabort=()=>reject(tx.error||new Error('Penggantian katalog dibatalkan'));
+ });
+}
