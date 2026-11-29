@@ -224,3 +224,31 @@
   .pos-qty-control{min-width:0!important}
   .pos-add-button{min-width:0!important;flex:1 1 auto!important}
 }
+
+
+/* Mobile POS cleanup: toolbar must stay in normal document flow */
+@media (max-width: 760px){
+  .pos-left>.toolbar{
+    position:static!important;
+    top:auto!important;
+    z-index:auto!important;
+    display:grid!important;
+    grid-template-columns:minmax(0,1fr) minmax(112px,.72fr)!important;
+    gap:8px!important;
+    padding:0!important;
+    margin:0 0 10px!important;
+    background:transparent!important;
+  }
+  .pos-left>.toolbar input,
+  .pos-left>.toolbar select{
+    width:100%!important;
+    min-width:0!important;
+  }
+  .catalog-transfer{
+    display:flex!important;
+    align-items:center!important;
+    gap:6px!important;
+    margin:0 0 10px!important;
+  }
+  .catalog-transfer small{display:none!important}
+}
