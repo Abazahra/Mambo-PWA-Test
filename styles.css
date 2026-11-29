@@ -133,3 +133,50 @@
  .pos-products{grid-template-columns:repeat(auto-fill,minmax(165px,1fr))}
  .pos-product-media{height:130px}
 }
+
+
+/* Final responsive POS catalog: stable card rows and uncropped square product media */
+.pos-products{
+  align-content:start;
+  grid-auto-rows:max-content;
+  overflow-x:hidden;
+  overscroll-behavior:contain;
+}
+.pos-product{
+  align-self:start;
+  min-width:0;
+}
+.pos-product-media{
+  width:100%;
+  height:auto!important;
+  aspect-ratio:1 / 1;
+  min-height:0;
+  overflow:hidden;
+  display:grid;
+  place-items:center;
+}
+.pos-product-photo{
+  display:block;
+  width:100%;
+  height:100%!important;
+  max-width:100%;
+  object-fit:contain!important;
+  object-position:center;
+}
+.pos-product-info{min-width:0;overflow:hidden}
+@media(max-width:680px){
+  .pos-products{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    grid-auto-rows:max-content;
+    max-height:min(52vh,520px);
+    padding:4px 3px 12px;
+    gap:9px;
+  }
+  .pos-product{padding:8px;gap:8px}
+  .pos-product-media{aspect-ratio:1 / 1}
+  .pos-product-actions{min-width:0}
+}
+@media(min-width:681px){
+  .pos-products{grid-template-columns:repeat(auto-fill,minmax(175px,1fr))}
+  .pos-product-media{aspect-ratio:1 / 1}
+}
