@@ -180,3 +180,47 @@
   .pos-products{grid-template-columns:repeat(auto-fill,minmax(175px,1fr))}
   .pos-product-media{aspect-ratio:1 / 1}
 }
+
+
+/* Final mobile catalog override: two visible product columns on phones */
+@media (hover: none) and (pointer: coarse), (max-width: 760px) {
+  .pos-layout{grid-template-columns:minmax(0,1fr)!important}
+  .pos-left{min-width:0!important;width:100%!important}
+  .pos-products{
+    display:grid!important;
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+    grid-auto-flow:row!important;
+    grid-auto-rows:max-content!important;
+    gap:8px!important;
+    width:100%!important;
+    max-width:100%!important;
+    max-height:min(54vh,560px)!important;
+    overflow-x:hidden!important;
+    overflow-y:auto!important;
+  }
+  .pos-product{
+    display:flex!important;
+    flex-direction:column!important;
+    min-width:0!important;
+    width:100%!important;
+    padding:7px!important;
+    gap:6px!important;
+  }
+  .pos-product-media{
+    width:100%!important;
+    height:auto!important;
+    aspect-ratio:1/1!important;
+    overflow:hidden!important;
+  }
+  .pos-product-photo{
+    width:100%!important;
+    height:100%!important;
+    max-width:100%!important;
+    object-fit:contain!important;
+    object-position:center!important;
+  }
+  .pos-product-info{min-width:0!important}
+  .pos-product-actions{display:flex!important;gap:4px!important;min-width:0!important}
+  .pos-qty-control{min-width:0!important}
+  .pos-add-button{min-width:0!important;flex:1 1 auto!important}
+}
