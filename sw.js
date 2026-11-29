@@ -1,15 +1,14 @@
-const CACHE_NAME = "mambo-pwa-test-v1";
-const SHELL = ["./", "./index.html", "./manifest.webmanifest", "./icon.svg"];
-self.addEventListener("install", event => {
-  event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(SHELL)).then(() => self.skipWaiting()));
+// MAMBO KASIR PWA service worker
+// IndexedDB tetap menjadi penyimpanan offline utama.
+// Jangan mencegat request jaringan: versi sebelumnya memakai cache fallback
+// tanpa pernah melakukan precache, sehingga dapat menghasilkan respons kosong.
+self.addEventListener('install', event => {
+  event.waitUntil(self.skipWaiting());
 });
-self.addEventListener("activate", event => {
-  event.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(key => key !== CACHE_NAME).map(key => caches.delete(key)))).then(() => self.clients.claim()));
-});
-self.addEventListener("fetch", event => {
-  if (event.request.method !== "GET" || new URL(event.request.url).origin !== self.location.origin) return;
-  event.respondWith(fetch(event.request).then(response => {
-    if (response.ok) { const copy=response.clone(); caches.open(CACHE_NAME).then(cache=>cache.put(event.request,copy)); }
-    return response;
-  }).catch(() => caches.match(event.request).then(cached => cached || caches.match("./index.html"))));
+self.addEventListener('activate', event => {
+  event.waitUntil((async () => {
+    const keys = await caches.keys();
+    await Promise.all(keys.filter(key => key.startsWith('mambo-kasir-shell-')).map(key => caches.delete(key)));
+    await self.clients.claim();
+  })());
 });
